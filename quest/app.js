@@ -549,12 +549,6 @@
     source: "하이클래스 · 12/7~12/11 주간학습안내",
     events: [
       {
-        date: "2026-12-17", time: "10:00~11:30", tag: "학부모",
-        title: "경기건강ON스쿨 학부모 특강",
-        desc: "‘아이와 부모의 심장을 동시에 뛰게 만드는 생활습관’ · 조준환 교수(중앙대광명병원 순환기내과) · ZOOM 500명",
-        zoom: { id: "830 7263 1709", pw: "1217", link: "https://us06web.zoom.us/j/83072631709" }
-      },
-      {
         date: "2026-12-30", time: "08:50~11:30", tag: "학사",
         title: "종업식 · 12:00 하교",
         desc: "1~2교시 정상수업 후 11:30~12:00 학급급식, 12:00 하교. 오후돌봄 정상 운영, 교내 차량 진입 불가."
@@ -582,6 +576,34 @@
       notes: [
         "12/30(수) 종업식은 시정이 달라요 — 11:30 급식 후 하교.",
         "독감(인플루엔자) 급증 — 기침·고열이면 등교 전 학교로 연락, 등교중지 시 의사소견서·진단서 1부."
+      ]
+    },
+    /* 급식표는 hiclass.json이 원본. 아래는 오프라인일 때 쓰는 사본. */
+    meals: {
+      label: "2026년 12월",
+      school: "탄천초등학교",
+      source: "탄천초 홈페이지 주간식단",
+      updated: "2026-12-11",
+      days: [
+        { date: "2026-12-07", kcal: 515.8, items: ["현미밥", "순두부찌개", "고구마순들깨볶음", "동태살칠리소스튀김", "배추김치", "향금향"] },
+        { date: "2026-12-08", kcal: 654.8, items: ["보리밥", "버섯만두메운탕", "봄동된장무침", "메밀전병", "튀기지않은깐풍기(오븐)", "석박지"] },
+        { date: "2026-12-09", kcal: 768.5, items: ["토마토제육덮밥", "모닝빵/딸기쨈", "감자다시마국", "투움바스파게티", "깍두기"] },
+        { date: "2026-12-10", kcal: 772.9, items: ["귀리밥", "(한국식)마라탕", "계란찜", "냉이주삼불고기", "배추겉절이", "귤"] },
+        { date: "2026-12-11", kcal: 748.4, items: ["차수수밥", "달래된장찌개", "돈육김치찜", "버팔로윙/소스", "김구이", "포도(샤인머스켓)"] },
+        { date: "2026-12-14", kcal: 772.3, items: ["흑미밥", "꽃떡국(멸치)", "순대볶음", "닭다리구이", "배추김치", "사과"] },
+        { date: "2026-12-15", kcal: 531.6, items: ["혼합잡곡밥", "나주곰탕", "어묵매운찜", "비엔나소시지볶음", "배추김치", "방울토마토"] },
+        { date: "2026-12-16", kcal: 669.1, items: ["콩나물밥", "계란파국", "달래참나물된장무침", "깍두기", "와플", "요구르트"] },
+        { date: "2026-12-17", kcal: 826.9, items: ["발아현미밥", "매운봄동콩나물국", "양상추샐러드", "치즈포크커틀렛", "배추겉절이", "귤"] },
+        { date: "2026-12-18", kcal: 719.0, items: ["보리밥", "북어국", "메추리알새송이조림", "양쯔간루(중국)", "탕수육", "배추겉절이"] },
+        { date: "2026-12-21", kcal: 702.7, items: ["강황(노랑)쌀밥", "오모가리김치찌개", "크랜베리멸치조림", "안동찜닭", "매운꼬치어묵조림", "석박지"] },
+        { date: "2026-12-22", kcal: 553.2, note: "동지", items: ["찹쌀밥", "팥죽", "숙주미나리무침", "돈육버섯불고기", "배추겉절이", "딸기"] },
+        { date: "2026-12-23", kcal: 893.5, items: ["홍곡(빨강)쌀밥", "닭칼국수", "김자반", "고구마치즈구이", "깍두기", "메론"] },
+        { date: "2026-12-24", kcal: 700.1, items: ["보리밥", "조각케이크", "콩가루배추국", "포항초고추장무침(겨울)", "양념통닭", "배추김치"] },
+        { date: "2026-12-25", off: "성탄절", items: [] },
+        { date: "2026-12-28", kcal: 679.8, items: ["현미밥", "오징어무우국", "애느타리참깨소스무침", "오리불고기", "배추김치", "무쌈", "배"] },
+        { date: "2026-12-29", kcal: 845.2, items: ["발아현미밥", "만두국", "돼지갈비매운찜", "과일채소겉절이", "배추겉절이", "귤"] },
+        { date: "2026-12-30", kcal: 743.1, note: "겨울방학식", items: ["해시비프덮밥", "피자", "딸기샐러드", "깍두기", "감귤쥬스"] },
+        { date: "2026-12-31", off: "겨울방학", items: [] },
       ]
     }
   };
@@ -613,10 +635,19 @@
     return { text: "지난 일정", cls: "past" };
   }
 
+  /* 율이 보드에는 율이가 챙길 일정만 — 학부모·보호자 대상 안내는 걸러 낸다 */
+  function isParentNotice(ev) {
+    var tag = ev.tag || "", title = ev.title || "";
+    if (/학부모|보호자/.test(tag)) return true;
+    if (/학부모/.test(title)) return true;
+    return false;
+  }
+
   function renderEvents() {
     var host = $("#events");
     host.innerHTML = "";
-    var list = (HICLASS.events || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var list = (HICLASS.events || []).filter(function (ev) { return !isParentNotice(ev); })
+      .slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     list.forEach(function (ev) {
       var d = new Date(ev.date + "T00:00:00");
       var dd = dday(ev.date, ev.end);
@@ -682,6 +713,101 @@
       html += '<div class="wknote">' + wp.notes.map(function (n) { return "· " + n; }).join("<br>") + '</div>';
     }
     $("#wkplanBody").innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  급식표 — 탄천초 주간식단 (hiclass.json > meals)
+   * ------------------------------------------------------------------ */
+  var mealWeek = null;
+
+  function mealList() { return (HICLASS.meals && HICLASS.meals.days) || []; }
+  function mealMap() {
+    var m = {};
+    mealList().forEach(function (d) { m[d.date] = d; });
+    return m;
+  }
+  function clampMealWeek(w) {
+    var list = mealList();
+    if (!list.length) return null;
+    var first = mondayOf(new Date(list[0].date + "T00:00:00"));
+    var last = mondayOf(new Date(list[list.length - 1].date + "T00:00:00"));
+    var t = w.getTime();
+    if (t < first.getTime()) return first;
+    if (t > last.getTime()) return last;
+    return w;
+  }
+  function showMealWeek(w) {
+    var c = clampMealWeek(w);
+    if (!c) return;
+    mealWeek = c;
+    renderMealWeek();
+  }
+  function mealChips(items) {
+    return (items || []).map(function (name, i) {
+      return '<span class="menu-chip' + (i === 0 ? " main" : "") + '">' + escapeHtml(name) + '</span>';
+    }).join("");
+  }
+
+  function renderMealToday() {
+    var host = $("#mealToday");
+    if (!host) return;
+    var head = '<div class="mt-head"><span class="mt-date">' + md(now) + " " + WD[now.getDay()] + '요일';
+    var t = mealMap()[iso(now)];
+    if (!t) {
+      var weekend = now.getDay() === 0 || now.getDay() === 6;
+      host.innerHTML = head + '</span></div><div class="meal-off">오늘은 급식이 없어요' + (weekend ? " (주말)" : "") + '.</div>';
+      return;
+    }
+    if (t.off) {
+      host.innerHTML = head + ' <em>' + escapeHtml(t.off) + '</em></span></div>' +
+        '<div class="meal-off">오늘은 급식이 없어요</div>';
+      return;
+    }
+    host.innerHTML = head + (t.note ? ' <em>' + escapeHtml(t.note) + '</em>' : "") + '</span>' +
+      '<span class="mt-kcal">' + (t.kcal ? Math.round(t.kcal) + " kcal" : "") + '</span></div>' +
+      '<div class="menu-chips">' + mealChips(t.items) + '</div>';
+  }
+
+  function renderMealWeek() {
+    var host = $("#mealDays");
+    if (!host || !mealWeek) return;
+    var map = mealMap();
+    var diff = Math.round((mealWeek.getTime() - todayMonday.getTime()) / 604800000);
+    var name = diff === 0 ? "이번 주" : (diff === 1 ? "다음 주" : (diff === -1 ? "지난 주" : md(mealWeek) + " 주"));
+    $("#mealWeekLabel").textContent = name + " · " + md(mealWeek) + "~" + md(addDays(mealWeek, 4));
+    var todayStr = iso(now), html = "";
+    for (var i = 0; i < 5; i++) {
+      var d = addDays(mealWeek, i), ds = iso(d), e = map[ds];
+      var cls = "mrow" + (ds === todayStr ? " today" : "");
+      var text, kcal = "";
+      if (!e) { cls += " nodata"; text = '<span class="moff">급식 정보 없음</span>'; }
+      else if (e.off) { cls += " off"; text = '<span class="moff">' + escapeHtml(e.off) + '</span>'; }
+      else {
+        text = escapeHtml((e.items || []).join(" · "));
+        if (e.note) text = '<b class="mnote">' + escapeHtml(e.note) + '</b> ' + text;
+        if (e.kcal) kcal = Math.round(e.kcal) + " kcal";
+      }
+      html += '<div class="' + cls + '">' +
+        '<span class="mday">' + WD[d.getDay()] + '<small>' + md(d) + '</small></span>' +
+        '<span class="mtext">' + text + '</span>' +
+        (kcal ? '<span class="mkcal">' + kcal + '</span>' : '') +
+        '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function renderMeals() {
+    var card = $("#mealCard");
+    if (!card) return;
+    if (!mealList().length) { card.style.display = "none"; return; }
+    card.style.display = "";
+    var m = HICLASS.meals;
+    mealWeek = clampMealWeek(mealWeek ? mealWeek : new Date(todayMonday.getTime()));
+    $("#mealPill").textContent = m.label ? m.label.replace(/^20\d\d년\s*/, "") : "주간식단";
+    renderMealToday();
+    renderMealWeek();
+    var src = $("#mealSrc");
+    if (src) src.textContent = "출처 · " + (m.source || "탄천초 홈페이지 주간식단") + (m.updated ? " · " + m.updated.replace(/-/g, ".") + " 기준" : "");
   }
 
   function toggleSupply(id) {
@@ -992,12 +1118,19 @@
     renderEvents();
     renderWeekPlan();
     renderSupplies();
+    renderMeals();
     render();
 
     $("#prevWeek").addEventListener("click", function () { weekStart = addDays(weekStart, -7); selIdx = 0; render(); });
     $("#nextWeek").addEventListener("click", function () { weekStart = addDays(weekStart, 7); selIdx = 0; render(); });
     $("#todayBtn").addEventListener("click", function () { weekStart = new Date(todayMonday.getTime()); selIdx = todayIdx; render(); });
     $("#themeBtn").addEventListener("click", cycleTheme);
+
+    if ($("#mealPrev")) {
+      $("#mealPrev").addEventListener("click", function () { if (mealWeek) showMealWeek(addDays(mealWeek, -7)); });
+      $("#mealNext").addEventListener("click", function () { if (mealWeek) showMealWeek(addDays(mealWeek, 7)); });
+      $("#mealTodayBtn").addEventListener("click", function () { showMealWeek(new Date(todayMonday.getTime())); });
+    }
 
     $("#settingsBtn").addEventListener("click", openSheet);
     $("#syncChip").addEventListener("click", openSheet);
@@ -1054,6 +1187,7 @@
         HICLASS = d;
         renderEvents();
         renderWeekPlan();
+        renderMeals();
       })
       .catch(function () {});
   }

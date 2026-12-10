@@ -350,6 +350,32 @@ button{cursor:pointer}
 }
 .used.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 
+/* ---------- meals ---------- */
+.meal-today{border:1.5px solid var(--line);border-radius:var(--r-md);background:linear-gradient(160deg,var(--gold-soft),var(--card) 72%);padding:12px 13px;margin-bottom:12px}
+.mt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.mt-date{font-weight:800;font-size:.98rem;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mt-date em{font-style:normal;font-size:.64rem;font-weight:800;color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 32%, var(--card));padding:2px 7px;border-radius:999px}
+.mt-kcal{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.72rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.menu-chips{display:flex;flex-wrap:wrap;gap:6px}
+.menu-chip{font-size:.82rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px;color:var(--ink-2)}
+.menu-chip.main{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 26%, var(--line));color:var(--red-deep);font-weight:800}
+.meal-off{font-size:.82rem;font-weight:700;color:var(--muted);padding:5px 1px}
+.meal-weekhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:0 1px}
+.meal-weekhead b{font-size:.8rem;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.meal-ctrl{box-shadow:none;padding:2px}
+.meal-ctrl button{height:28px;min-width:28px;font-size:.72rem}
+.meal-days{display:flex;flex-direction:column;gap:5px}
+.mrow{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:7px 9px;font-size:.78rem}
+.mrow.today{border-color:color-mix(in srgb,var(--red) 42%, var(--line));background:var(--red-soft)}
+.mrow .mday{flex:0 0 40px;font-weight:800;font-size:.78rem;color:var(--ink-2);line-height:1.3}
+.mrow .mday small{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.62rem;font-weight:700;color:var(--muted)}
+.mrow .mtext{flex:1;min-width:0;color:var(--ink-2);font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.mrow.today .mtext{color:var(--ink)}
+.mrow .mkcal{flex:0 0 auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.64rem;font-weight:700;color:var(--muted);padding-top:2px;white-space:nowrap}
+.mrow .moff{color:var(--muted)}
+.mrow .mnote{color:var(--red-deep);font-weight:800;font-size:.68rem;background:var(--gold-soft);border-radius:6px;padding:1px 5px;margin-right:2px}
+.meal-src{margin:9px 0 0;font-size:.68rem;color:var(--muted);font-weight:600;line-height:1.4}
+
 /* ---------- school ---------- */
 .events{display:flex;flex-direction:column;gap:9px}
 .event{display:flex;gap:11px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card-2);padding:11px 12px}
@@ -554,6 +580,24 @@ html[data-theme="dark"] .steps pre{background:#07080C;border:1px solid var(--lin
     </div>
 
     <div class="col">
+      <section class="card" id="mealCard">
+        <div class="card-head">
+          <h2>🍱 급식표</h2>
+          <span class="pill gold" id="mealPill">12월</span>
+        </div>
+        <div class="meal-today" id="mealToday"></div>
+        <div class="meal-weekhead">
+          <b id="mealWeekLabel">이번 주</b>
+          <div class="week-ctrl meal-ctrl">
+            <button type="button" id="mealPrev" aria-label="지난 주 급식">‹</button>
+            <button type="button" id="mealTodayBtn">이번 주</button>
+            <button type="button" id="mealNext" aria-label="다음 주 급식">›</button>
+          </div>
+        </div>
+        <div class="meal-days" id="mealDays"></div>
+        <p class="meal-src" id="mealSrc"></p>
+      </section>
+
       <section class="card" id="schoolCard">
         <div class="card-head">
           <h2>학교 알림 &amp; 준비물</h2>
@@ -641,6 +685,6 @@ html[data-theme="dark"] .steps pre{background:#07080C;border:1px solid var(--lin
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=2026-12-10e"></script>
+<script src="app.js?v=2026-12-11a"></script>
 </body>
 </html>
