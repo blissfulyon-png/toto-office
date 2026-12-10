@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="우리집 공부퀘스트">
 <meta name="theme-color" content="#EE1515">
 <meta name="description" content="트레이너 율의 주간 학습 퀘스트·보상 보드와 학교 알림·준비물">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>트레이너 율의 공부퀘스트</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -173,8 +174,9 @@ button{cursor:pointer}
   background:radial-gradient(circle at 35% 35%, rgba(238,21,21,.13), transparent 62%);
   pointer-events:none;
 }
-.trainer-ball{position:absolute;right:-34px;bottom:-96px;width:260px;height:260px;opacity:.055;pointer-events:none;filter:grayscale(1)}
-html[data-theme="dark"] .trainer-ball{opacity:.09}
+.trainer-ball{position:absolute;right:-72px;bottom:-150px;width:300px;height:300px;opacity:.05;pointer-events:none;filter:grayscale(1)}
+html[data-theme="dark"] .trainer-ball{opacity:.07}
+.stats{position:relative;z-index:2}
 .trainer-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px;position:relative;z-index:1}
 .lvl-ring{
   width:64px;height:64px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;position:relative;
