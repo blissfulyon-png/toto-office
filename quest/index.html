@@ -360,10 +360,13 @@ button{cursor:pointer}
 .menu-chip{font-size:.82rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px;color:var(--ink-2)}
 .menu-chip.main{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 26%, var(--line));color:var(--red-deep);font-weight:800}
 .meal-off{font-size:.82rem;font-weight:700;color:var(--muted);padding:5px 1px}
-.meal-weekhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:0 1px}
+.meal-weekhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .meal-weekhead b{font-size:.8rem;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
-.meal-ctrl{box-shadow:none;padding:2px}
-.meal-ctrl button{height:28px;min-width:28px;font-size:.72rem}
+.mnav{flex:0 0 auto;width:30px;height:30px;border:1px solid var(--line);background:var(--card);border-radius:10px;color:var(--ink-2);font-size:1rem;font-weight:800;line-height:1;display:grid;place-items:center}
+.mnav:active{background:var(--red-soft);color:var(--red)}
+.mweek{flex:1;min-width:0;border:0;background:transparent;padding:5px 2px;text-align:center;border-radius:9px}
+.mweek:active{background:var(--red-soft)}
+.mweek:active b{color:var(--red)}
 .meal-days{display:flex;flex-direction:column;gap:5px}
 .mrow{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:7px 9px;font-size:.78rem}
 .mrow.today{border-color:color-mix(in srgb,var(--red) 42%, var(--line));background:var(--red-soft)}
@@ -371,7 +374,6 @@ button{cursor:pointer}
 .mrow .mday small{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.62rem;font-weight:700;color:var(--muted)}
 .mrow .mtext{flex:1;min-width:0;color:var(--ink-2);font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .mrow.today .mtext{color:var(--ink)}
-.mrow .mkcal{flex:0 0 auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.64rem;font-weight:700;color:var(--muted);padding-top:2px;white-space:nowrap}
 .mrow .moff{color:var(--muted)}
 .mrow .mnote{color:var(--red-deep);font-weight:800;font-size:.68rem;background:var(--gold-soft);border-radius:6px;padding:1px 5px;margin-right:2px}
 .meal-src{margin:9px 0 0;font-size:.68rem;color:var(--muted);font-weight:600;line-height:1.4}
@@ -587,12 +589,9 @@ html[data-theme="dark"] .steps pre{background:#07080C;border:1px solid var(--lin
         </div>
         <div class="meal-today" id="mealToday"></div>
         <div class="meal-weekhead">
-          <b id="mealWeekLabel">이번 주</b>
-          <div class="week-ctrl meal-ctrl">
-            <button type="button" id="mealPrev" aria-label="지난 주 급식">‹</button>
-            <button type="button" id="mealTodayBtn">이번 주</button>
-            <button type="button" id="mealNext" aria-label="다음 주 급식">›</button>
-          </div>
+          <button type="button" class="mnav" id="mealPrev" aria-label="지난 주 급식">‹</button>
+          <button type="button" class="mweek" id="mealTodayBtn" title="이번 주로 돌아가기"><b id="mealWeekLabel">이번 주</b></button>
+          <button type="button" class="mnav" id="mealNext" aria-label="다음 주 급식">›</button>
         </div>
         <div class="meal-days" id="mealDays"></div>
         <p class="meal-src" id="mealSrc"></p>
@@ -685,6 +684,6 @@ html[data-theme="dark"] .steps pre{background:#07080C;border:1px solid var(--lin
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=2026-12-11b"></script>
+<script src="app.js?v=2026-12-11c"></script>
 </body>
 </html>

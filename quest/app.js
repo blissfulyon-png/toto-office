@@ -779,18 +779,16 @@
     for (var i = 0; i < 5; i++) {
       var d = addDays(mealWeek, i), ds = iso(d), e = map[ds];
       var cls = "mrow" + (ds === todayStr ? " today" : "");
-      var text, kcal = "";
+      var text;
       if (!e) { cls += " nodata"; text = '<span class="moff">급식 정보 없음</span>'; }
       else if (e.off) { cls += " off"; text = '<span class="moff">' + escapeHtml(e.off) + '</span>'; }
       else {
         text = escapeHtml((e.items || []).join(" · "));
         if (e.note) text = '<b class="mnote">' + escapeHtml(e.note) + '</b> ' + text;
-        if (e.kcal) kcal = Math.round(e.kcal) + " kcal";
       }
       html += '<div class="' + cls + '">' +
         '<span class="mday">' + WD[d.getDay()] + '<small>' + md(d) + '</small></span>' +
         '<span class="mtext">' + text + '</span>' +
-        (kcal ? '<span class="mkcal">' + kcal + '</span>' : '') +
         '</div>';
     }
     host.innerHTML = html;
@@ -1131,7 +1129,6 @@
       $("#mealNext").addEventListener("click", function () { if (mealWeek) showMealWeek(addDays(mealWeek, 7)); });
       $("#mealTodayBtn").addEventListener("click", function () { showMealWeek(new Date(todayMonday.getTime())); });
     }
-
     $("#settingsBtn").addEventListener("click", openSheet);
     $("#syncChip").addEventListener("click", openSheet);
     $("#closeSheet").addEventListener("click", closeSheet);
