@@ -773,8 +773,8 @@
     if (!host || !mealWeek) return;
     var map = mealMap();
     var diff = Math.round((mealWeek.getTime() - todayMonday.getTime()) / 604800000);
-    var name = diff === 0 ? "이번 주" : (diff === 1 ? "다음 주" : (diff === -1 ? "지난 주" : md(mealWeek) + " 주"));
-    $("#mealWeekLabel").textContent = name + " · " + md(mealWeek) + "~" + md(addDays(mealWeek, 4));
+    var name = diff === 0 ? "이번 주 · " : (diff === 1 ? "다음 주 · " : (diff === -1 ? "지난 주 · " : ""));
+    $("#mealWeekLabel").textContent = name + md(mealWeek) + "~" + md(addDays(mealWeek, 4));
     var todayStr = iso(now), html = "";
     for (var i = 0; i < 5; i++) {
       var d = addDays(mealWeek, i), ds = iso(d), e = map[ds];
