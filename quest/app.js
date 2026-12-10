@@ -859,6 +859,7 @@
     var chip = $("#syncChip"), txt = $("#syncText"), c = cfg(), q = queue().length;
     chip.classList.remove("on", "wait");
     if (!c.url) { txt.textContent = "로컬 저장"; return; }
+    if (c.error) { chip.classList.add("wait"); txt.textContent = "동기화 확인 필요"; return; }
     if (q > 0) { chip.classList.add("wait"); txt.textContent = "동기화 대기 " + q; return; }
     chip.classList.add("on");
     txt.textContent = "구글 시트 동기화";
