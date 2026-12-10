@@ -476,6 +476,7 @@
     $("#morningBtn").addEventListener("click", function () {
       var on = LS.get(K.morning(w, day.key)) === "1";
       if (on) LS.del(K.morning(w, day.key)); else LS.set(K.morning(w, day.key), "1");
+      LS.set(K.morning(w, day.key) + ".ts", new Date().toISOString());
       T.running = false; saveTimer(); stopTick();
       renderReward();
       pushSave({ action: "save", weekKey: w, dayKey: day.key, itemKey: "morning", value: !on, summary: (day.label + "요일 · 모닝 보너스 " + (!on ? "ON" : "OFF")), updatedAt: new Date().toISOString() });
@@ -532,6 +533,7 @@
     b.addEventListener("click", function () {
       var w = weekKey(), on = LS.get(K.used(w, dayKey)) === "1";
       if (on) LS.del(K.used(w, dayKey)); else LS.set(K.used(w, dayKey), "1");
+      LS.set(K.used(w, dayKey) + ".ts", new Date().toISOString());
       renderReward();
       pushSave({ action: "save", weekKey: w, dayKey: dayKey, itemKey: "used", value: !on, summary: dayKey + "요일 · 보상 사용 " + (!on ? "완료" : "취소"), updatedAt: new Date().toISOString() });
       if (!on) toast("보상 사용 완료로 표시했어요");
@@ -691,7 +693,7 @@
     saveSupplies(arr);
     renderSupplies();
     pushSave({
-      action: "save", weekKey: weekKey(), dayKey: "school", itemKey: "supply:" + id,
+      action: "save", weekKey: "supply", dayKey: "school", itemKey: "supply:" + id,
       value: item.checked, summary: "준비물 · " + item.text + (item.checked ? " 챙김" : " 미체크"),
       updatedAt: item.ts
     });
@@ -704,7 +706,7 @@
     renderSupplies();
     if (target) {
       pushSave({
-        action: "save", weekKey: weekKey(), dayKey: "school", itemKey: "supply:" + id,
+        action: "save", weekKey: "supply", dayKey: "school", itemKey: "supply:" + id,
         value: false, summary: "준비물 · " + target.text + " 삭제", updatedAt: new Date().toISOString()
       });
     }
@@ -718,7 +720,7 @@
     saveSupplies(arr);
     renderSupplies();
     pushSave({
-      action: "save", weekKey: weekKey(), dayKey: "school", itemKey: "supply:" + item.id,
+      action: "save", weekKey: "supply", dayKey: "school", itemKey: "supply:" + item.id,
       value: false, summary: "준비물 · " + text + " 추가", updatedAt: new Date().toISOString()
     });
     toast("준비물에 추가했어요");
@@ -829,6 +831,15 @@
         var id = String(r.itemKey).slice(7), arr = loadSupplies(), hit = null;
         arr.forEach(function (s) { if (s.id === id) hit = s; });
         if (hit && (!hit.ts || ts > hit.ts)) { hit.checked = val; hit.ts = ts; saveSupplies(arr); }
+        return;
+      }
+      if (r.itemKey === "morning" || r.itemKey === "used") {
+        var flagKey = r.itemKey === "morning" ? K.morning(r.weekKey, r.dayKey) : K.used(r.weekKey, r.dayKey);
+        var flagTs = LS.get(flagKey + ".ts", "");
+        if (!flagTs || ts > flagTs) {
+          if (val) LS.set(flagKey, "1"); else LS.del(flagKey);
+          LS.set(flagKey + ".ts", ts || new Date().toISOString());
+        }
         return;
       }
       var localTs = LS.get(K.ts(r.weekKey, r.dayKey, r.itemKey), "");
@@ -974,6 +985,11 @@
    * ------------------------------------------------------------------ */
   function init() {
     $("#logoBall").innerHTML = ballSVG("poke", 52);
+    var tw = document.createElement("span");
+    tw.className = "trainer-ball";
+    tw.setAttribute("aria-hidden", "true");
+    tw.innerHTML = ballSVG("poke", 300);
+    document.querySelector(".trainer").appendChild(tw);
     applyTheme();
     loadSupplies();
 

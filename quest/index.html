@@ -173,7 +173,9 @@ button{cursor:pointer}
   background:radial-gradient(circle at 35% 35%, rgba(238,21,21,.13), transparent 62%);
   pointer-events:none;
 }
-.trainer-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
+.trainer-ball{position:absolute;right:-34px;bottom:-96px;width:260px;height:260px;opacity:.055;pointer-events:none;filter:grayscale(1)}
+html[data-theme="dark"] .trainer-ball{opacity:.09}
+.trainer-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px;position:relative;z-index:1}
 .lvl-ring{
   width:64px;height:64px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;position:relative;
   background:conic-gradient(var(--red) var(--p,0deg), color-mix(in srgb,var(--red) 12%, var(--line)) 0);
@@ -212,6 +214,7 @@ button{cursor:pointer}
 .day.today{border-color:color-mix(in srgb,var(--red) 45%, var(--line))}
 .day.sel{border-color:var(--red);background:var(--red-soft);box-shadow:0 6px 18px rgba(238,21,21,.14)}
 .day.done .day-chip{background:var(--green-soft);color:var(--green)}
+.day.done.sel .day-chip{color:var(--green)}
 .day.rest .day-chip{background:color-mix(in srgb,var(--ink) 6%, var(--card));color:var(--muted)}
 .day-ball{
   width:42px;height:42px;border-radius:50%;padding:2.5px;display:grid;place-items:center;
@@ -235,7 +238,7 @@ button{cursor:pointer}
 
 /* ---------- grid ---------- */
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-@media (min-width:760px){.grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}}
+@media (min-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{
   border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);
@@ -638,6 +641,6 @@ html[data-theme="dark"] .steps pre{background:#07080C;border:1px solid var(--lin
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=2026-12-10b"></script>
 </body>
 </html>

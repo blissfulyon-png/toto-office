@@ -56,7 +56,7 @@ function doGet(e) {
       var r = values[i];
       if (!r[0]) continue;
       var wk = toText_(r[0]);
-      if (week && wk !== week) continue;
+      if (week && wk !== week && wk !== 'supply') continue;
       rows.push({
         weekKey: wk,
         dayKey: toText_(r[1]),
