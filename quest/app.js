@@ -986,11 +986,6 @@
    * ------------------------------------------------------------------ */
   function init() {
     $("#logoBall").innerHTML = ballSVG("poke", 52);
-    var tw = document.createElement("span");
-    tw.className = "trainer-ball";
-    tw.setAttribute("aria-hidden", "true");
-    tw.innerHTML = ballSVG("poke", 300);
-    document.querySelector(".trainer").appendChild(tw);
     applyTheme();
     loadSupplies();
 
