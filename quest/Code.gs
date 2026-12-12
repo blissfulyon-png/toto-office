@@ -1,21 +1,19 @@
-/**
- * 우리집 공부퀘스트 ↔ Google Sheets 동기화 (Apps Script)
- * ------------------------------------------------------------------
- * 1) 새 구글 스프레드시트 > 확장 프로그램 > Apps Script
- * 2) 이 코드를 전부 붙여넣고 저장
- * 3) 함수 목록에서 setup 을 한 번 실행 (권한 승인 → '공부퀘스트' 시트 생성)
- * 4) 배포 > 새 배포 > 웹 앱
- *      - 실행 계정 : 나
- *      - 액세스 권한 : 모든 사용자
- * 5) 나온 웹 앱 URL(/exec 로 끝남)을 공부퀘스트 화면의 ⚙️ 구글 시트 연결에 붙여넣기
- * ------------------------------------------------------------------
- * 시트 열: 날짜/주차 | 요일 | 항목 | 상태 | 업데이트 시각 | 내용
- */
+// 우리집 공부퀘스트 <-> Google Sheets 동기화 (Apps Script)
+// ------------------------------------------------------------------
+// 1) 새 구글 스프레드시트 > 확장 프로그램 > Apps Script
+// 2) 이 코드를 전부 붙여넣고 저장
+// 3) 함수 목록에서 setup 을 한 번 실행 (권한 승인 > '공부퀘스트' 시트 생성)
+// 4) 배포 > 새 배포 > 웹 앱
+//      - 실행 계정 : 나
+//      - 액세스 권한 : 모든 사용자
+// 5) 나온 웹 앱 URL(/exec 로 끝남)을 공부퀘스트 화면의 구글 시트 연결에 붙여넣기
+// ------------------------------------------------------------------
+// 시트 열: 날짜/주차 | 요일 | 항목 | 상태 | 업데이트 시각 | 내용
 
 var SHEET_NAME = '공부퀘스트';
 var HEADERS = ['날짜/주차', '요일', '항목', '상태', '업데이트 시각', '내용'];
 
-/** 시트를 만들고 머리글을 넣습니다. 한 번만 실행하면 됩니다. */
+// 시트를 만들고 머리글을 넣습니다. 한 번만 실행하면 됩니다.
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
@@ -43,7 +41,7 @@ function getSheet_() {
   return sh;
 }
 
-/** GET ?week=2026-12-07 → 그 주에 저장된 항목들 */
+// GET ?week=2026-12-07 : 그 주에 저장된 항목들
 function doGet(e) {
   var p = (e && e.parameter) || {};
   var week = String(p.week || '');
@@ -70,7 +68,7 @@ function doGet(e) {
   return json_({ ok: true, week: week, count: rows.length, rows: rows });
 }
 
-/** POST {action:"save", weekKey, dayKey, itemKey, value, summary, updatedAt} */
+// POST {action:'save', weekKey, dayKey, itemKey, value, summary, updatedAt}
 function doPost(e) {
   try {
     var body = {};
@@ -91,7 +89,7 @@ function doPost(e) {
   }
 }
 
-/** 같은 주차·요일·항목이 있으면 덮어쓰고, 없으면 새 줄로 추가합니다. */
+// 같은 주차/요일/항목이 있으면 덮어쓰고, 없으면 새 줄로 추가합니다.
 function upsert_(b) {
   var sh = getSheet_();
   var wk = String(b.weekKey || '');
@@ -126,7 +124,7 @@ function upsert_(b) {
   return found;
 }
 
-/** 전체를 지우고 머리글만 남깁니다 (필요할 때 직접 실행). */
+// 전체를 지우고 머리글만 남깁니다 (필요할 때 직접 실행).
 function clearAll() {
   var sh = getSheet_();
   sh.clear();
