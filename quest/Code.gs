@@ -81,7 +81,7 @@ function doGet(e) {
     }
   }
   var yul = yulEvents_();
-  return json_({ ok: true, week: week, count: rows.length, rows: rows, eventsOk: yul.ok, events: yul.events, eventsError: String(yul.err || '') });
+  return json_({ ok: true, week: week, count: rows.length, rows: rows, eventsOk: yul.ok, events: yul.events });
 }
 
 // ------------------------------------------------------------------
@@ -92,10 +92,9 @@ function doGet(e) {
 //   - 반환: [{date, end, title, timeLabel}]
 // ------------------------------------------------------------------
 function yulEvents_() {
-  var errs = [];
   try {
     var cal = CalendarApp.getCalendarById(YUL_CALENDAR_ID);
-    if (!cal) return { ok: false, err: 'calendar not found', events: [] };
+    if (!cal) return { ok: false, events: [] };
 
     var todayStr = Utilities.formatDate(new Date(), EVENTS_TZ, 'yyyy-MM-dd');
     var base = new Date(todayStr + 'T00:00:00+09:00');
@@ -105,11 +104,8 @@ function yulEvents_() {
     var qFrom = new Date(base.getTime() - (EVENTS_PAST_DAYS + 7) * 86400000);
     var qTo = new Date(base.getTime() + (EVENTS_FUTURE_DAYS + 7) * 86400000);
 
-    var timed = [];
-    try { timed = cal.getEvents(qFrom, qTo) || []; } catch (e1) { errs.push('getEvents: ' + e1); }
-    var allDay = [];
-    try { allDay = cal.getAllDayEvents(qFrom, qTo) || []; } catch (e2) { errs.push('getAllDayEvents: ' + e2); }
-    var raw = timed.concat(allDay);
+    // CalendarApp.getEvents 는 종일 일정도 함께 돌려준다 (getAllDayEvents 라는 메서드는 없다).
+    var raw = cal.getEvents(qFrom, qTo) || [];
     var out = [], seen = {};
     for (var i = 0; i < raw.length; i++) {
       var ev = raw[i];
@@ -130,10 +126,9 @@ function yulEvents_() {
       return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
     });
     if (out.length > EVENTS_MAX) out = out.slice(0, EVENTS_MAX);
-    return { ok: true, events: out, err: errs.join(' | ') };
+    return { ok: true, events: out };
   } catch (err) {
-    errs.push(String(err));
-    return { ok: false, err: errs.join(' | '), events: [] };
+    return { ok: false, events: [] };
   }
 }
 
