@@ -15,6 +15,13 @@
 var SHEET_NAME = '공부퀘스트';
 var HEADERS = ['날짜/주차', '요일', '항목', '상태', '업데이트 시각', '내용'];
 
+// 주간학습안내 · 준비물 (Google 시트 '주간학습' 탭)
+// 열: 주차(월요일 yyyy-MM-dd) | 구분 | 내용 | 비고 | 키(준비물 id)
+// 구분: 제목 / 월·화·수·목·금·토·일 / 안내 / 준비물
+var SCHOOL_SHEET = '주간학습';
+var SCHOOL_HEADERS = ['주차(월요일)', '구분', '내용', '비고', '키(준비물 id)'];
+var DAY_KIND = { '월': 0, '화': 1, '수': 2, '목': 3, '금': 4, '토': 5, '일': 6 };
+
 // 율이 일정을 읽어 올 캘린더 — 공개 웹 앱이므로 이 캘린더 하나만 읽는다.
 var YUL_CALENDAR_ID = 'loi8norrbhks2a4r7hbf1qqh7k@group.calendar.google.com';
 var EVENTS_TZ = 'Asia/Seoul';
@@ -36,6 +43,17 @@ function setup() {
     sh.setColumnWidth(4, 74);
     sh.setColumnWidth(5, 170);
     sh.setColumnWidth(6, 260);
+  }
+  var school = ss.getSheetByName(SCHOOL_SHEET);
+  if (!school) school = ss.insertSheet(SCHOOL_SHEET);
+  if (school.getLastRow() === 0) {
+    school.getRange(1, 1, 1, SCHOOL_HEADERS.length).setValues([SCHOOL_HEADERS]).setFontWeight('bold');
+    school.setFrozenRows(1);
+    school.setColumnWidth(1, 110);
+    school.setColumnWidth(2, 70);
+    school.setColumnWidth(3, 300);
+    school.setColumnWidth(4, 160);
+    school.setColumnWidth(5, 110);
   }
   return 'OK';
 }
@@ -81,7 +99,79 @@ function doGet(e) {
     }
   }
   var yul = yulEvents_();
-  return json_({ ok: true, week: week, count: rows.length, rows: rows, eventsOk: yul.ok, events: yul.events });
+  return json_({ ok: true, week: week, count: rows.length, rows: rows, eventsOk: yul.ok, events: yul.events, weekplan: schoolWeekplan_(week) });
+}
+
+// ------------------------------------------------------------------
+// 주간학습안내 · 준비물 읽기 (Google 시트 '주간학습' 탭)
+//   - 요청한 주차(월요일 날짜)가 있으면 그 주차, 없으면 오늘까지 올라온 가장 최근 주차
+//   - 반환: { week, label, days: [{day, items}], notes: [], supplies: [{id, text, note}] }
+//   - 탭이 없거나 비어 있으면 null (앱은 암호문 안의 기본 데이터를 그대로 씀)
+// ------------------------------------------------------------------
+function schoolWeekplan_(week) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(SCHOOL_SHEET);
+    if (!sh) return null;
+    var last = sh.getLastRow();
+    if (last < 2) return null;
+    var vals = sh.getRange(2, 1, last - 1, 5).getValues();
+    var map = {}, order = [], DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+    for (var i = 0; i < vals.length; i++) {
+      var r = vals[i];
+      var wk = toText_(r[0]);
+      var kind = toText_(r[1]);
+      var text = toText_(r[2]);
+      var note = toText_(r[3]);
+      var key = toText_(r[4]);
+      if (!wk || !kind || !DATE_RE.test(wk)) continue;
+      var g = map[wk];
+      if (!g) {
+        g = map[wk] = { label: '', dayMap: {}, dayKeys: [], notes: [], supplies: [] };
+        order.push(wk);
+      }
+      if (kind === '제목') {
+        if (text) g.label = text;
+      } else if (kind === '안내') {
+        if (text) g.notes.push(text);
+      } else if (kind === '준비물') {
+        if (text) g.supplies.push({
+          id: key || ('w' + wk.replace(/-/g, '') + '-' + (g.supplies.length + 1)),
+          text: text,
+          note: note
+        });
+      } else if (DAY_KIND.hasOwnProperty(kind)) {
+        if (!text) continue;
+        if (!g.dayMap[kind]) { g.dayMap[kind] = []; g.dayKeys.push(kind); }
+        g.dayMap[kind].push(text);
+      }
+    }
+    order.sort();
+    if (!order.length) return null;
+
+    var todayStr = Utilities.formatDate(new Date(), EVENTS_TZ, 'yyyy-MM-dd');
+    var today = new Date(todayStr + 'T00:00:00+09:00');
+    var curMon = dayStr_(today.getTime() - ((today.getDay() + 6) % 7) * 86400000);
+    var pick = '';
+    if (week && map[week]) pick = week;
+    if (!pick) {
+      for (var k = 0; k < order.length; k++) if (order[k] <= curMon) pick = order[k];
+      if (!pick) pick = order[0];
+    }
+
+    var g2 = map[pick];
+    g2.dayKeys.sort(function (a, b) { return DAY_KIND[a] - DAY_KIND[b]; });
+    var base = new Date(pick + 'T00:00:00+09:00').getTime();
+    var days = [];
+    for (var d = 0; d < g2.dayKeys.length; d++) {
+      var dk = g2.dayKeys[d];
+      var dt = new Date(base + DAY_KIND[dk] * 86400000);
+      days.push({ day: dk + ' ' + Utilities.formatDate(dt, EVENTS_TZ, 'M/d'), items: g2.dayMap[dk] });
+    }
+    return { week: pick, label: g2.label, days: days, notes: g2.notes, supplies: g2.supplies };
+  } catch (err) {
+    return null;
+  }
 }
 
 // ------------------------------------------------------------------
