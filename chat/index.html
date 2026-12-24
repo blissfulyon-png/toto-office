@@ -90,6 +90,8 @@
 
   /* ---------- chat ---------- */
   .chat{background:transparent;}
+  .chat-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative;}
+  .side{display:none;}
   .topbar{
     flex:0 0 auto;display:flex;align-items:center;gap:8px;
     padding:calc(env(safe-area-inset-top) + 8px) 10px 8px 14px;
@@ -274,6 +276,101 @@
   .tt-weekend .t{font-size:15.5px;font-weight:800;color:#1d2a34;}
   .tt-weekend .s{font-size:12.5px;color:var(--muted);margin-top:4px;}
   .tt-footnote{flex:0 0 auto;margin:0 16px 12px;padding:10px 12px;border-radius:12px;background:#f4f7fa;color:#5b6c7d;font-size:11.5px;line-height:1.5;font-weight:600;}
+  /* ---------- 태블릿·PC 반응형 (≥768px): 2열 레이아웃 ---------- */
+  @media (min-width:768px) and (min-height:560px){
+    body{display:flex;align-items:center;justify-content:center;}
+    #app{
+      max-width:1100px;width:calc(100% - 32px);height:calc(100dvh - 32px);margin:0;
+      border-radius:30px;box-shadow:0 26px 70px rgba(16,40,64,.26);
+    }
+
+    /* PIN 게이트 · 발신자 선택: 중앙 카드 */
+    .gate,.pick{padding:32px;}
+    .gate .card,.pick .card{max-width:396px;padding:36px 32px 30px;border-radius:30px;gap:16px;}
+    .logo{width:82px;height:82px;border-radius:26px;font-size:42px;}
+    .gate h1{font-size:27px;}
+    .gate .tagline{font-size:14px;}
+    .field-label{font-size:13.5px;}
+    .primary{height:58px;font-size:18px;border-radius:20px;}
+    .pick h2{font-size:25px;}
+    .pick .pick-sub{font-size:14px;}
+    .sender-list{gap:12px;}
+    .sender-btn{height:78px;font-size:19px;border-radius:22px;}
+    .sender-btn .s-emoji{width:48px;height:48px;font-size:30px;}
+
+    /* 채팅: 메인 컬럼 + 사이드 컬럼 */
+    .chat{
+      display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,380px);
+      gap:14px;padding:14px;
+    }
+    .chat-main{
+      border-radius:22px;overflow:hidden;
+      background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+      box-shadow:0 12px 34px rgba(16,40,64,.18);
+    }
+    .topbar{padding:12px 16px 12px 20px;gap:8px;}
+    .room-title{font-size:20px;}
+    .room-sub{font-size:12.5px;}
+    .ttbtn,.wherebar{display:none;}
+    .list{padding:18px 18px 12px;gap:12px;}
+    .col{max-width:74%;}
+    .bubble{font-size:15.5px;padding:10px 15px;}
+    .footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:9px;}
+    .quick{grid-template-columns:repeat(3,1fr);gap:8px;}
+    .qbtn{height:46px;font-size:13px;border-radius:16px;}
+    #input{height:48px;border-radius:24px;font-size:16px;}
+    .sendbtn{height:48px;border-radius:24px;min-width:76px;}
+    .newchip{right:18px;bottom:calc(env(safe-area-inset-bottom) + 146px);}
+    .toast{bottom:calc(env(safe-area-inset-bottom) + 158px);}
+
+    /* 사이드 카드: 지금 율이는 + 주간 시간표 */
+    .side{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0;}
+    .nowcard{
+      flex:0 0 auto;border-radius:22px;padding:16px 18px;
+      background:linear-gradient(135deg,#ffe35c 0%,#fff0a0 55%,#fffbe8 100%);
+      border:1.5px solid #f0d94f;box-shadow:0 10px 26px rgba(160,130,0,.16);
+    }
+    .now-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:#6e5800;letter-spacing:-.1px;}
+    .now-clock{font-size:12px;font-weight:800;color:#826a00;background:rgba(255,255,255,.7);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .now-main{margin-top:7px;font-size:21px;font-weight:800;color:#2b2300;letter-spacing:-.4px;line-height:1.3;word-break:keep-all;}
+    .now-next{margin-top:6px;font-size:13px;font-weight:700;color:#6e5800;line-height:1.35;word-break:keep-all;}
+    .ttcard{
+      flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+      background:#fff;border-radius:22px;padding:16px 14px 12px;
+      box-shadow:0 12px 34px rgba(16,40,64,.16);
+    }
+    .ttcard-head{padding:0 4px;}
+    .ttcard-title{font-size:17px;font-weight:800;letter-spacing:-.3px;color:#1f2a33;}
+    .ttcard-sub{font-size:11.5px;color:var(--muted);margin-top:3px;}
+    .side-days{gap:4px;padding:12px 2px 10px;}
+    .side-days .daytab{height:44px;border-radius:12px;font-size:13px;}
+    .side-days .daytab .dt-sub,.side-days .daytab .dt-blank{font-size:8.5px;}
+    .tcard-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;display:flex;flex-direction:column;gap:6px;}
+    .tcard-body .tt-row{padding:9px 10px;gap:8px;border-radius:12px;}
+    .tcard-body .tt-row .tt-time{width:86px;font-size:11.5px;}
+    .tcard-body .tt-row .tt-emoji{font-size:17px;width:20px;}
+    .tcard-body .tt-row .tt-name{font-size:13.5px;}
+    .tcard-body .tt-row .tt-note{font-size:10px;}
+    .tcard-body .tt-weekend{padding:26px 4px;}
+    .tcard-foot{flex:0 0 auto;margin-top:6px;padding:9px 10px;border-radius:12px;background:#f4f7fa;color:#5b6c7d;font-size:10.5px;line-height:1.5;font-weight:600;}
+  }
+  @media (min-width:768px) and (max-width:899px) and (min-height:560px){
+    .nowcard{padding:14px 16px;}
+    .now-top{font-size:12.5px;}
+    .now-main{font-size:19px;}
+    .now-next{font-size:12.5px;}
+    .tcard-body .tt-row{padding:9px 8px;gap:6px;}
+    .tcard-body .tt-row .tt-time{width:80px;font-size:11px;}
+    .tcard-body .tt-row .tt-name{font-size:13px;}
+    .tcard-body .tt-row .tt-live{font-size:10px;padding:3px 7px;}
+  }
+  @media (min-width:1180px) and (min-height:560px){
+    .quick{grid-template-columns:repeat(6,1fr);gap:7px;}
+    .qbtn{height:46px;font-size:12.5px;padding:0 2px;letter-spacing:-.5px;}
+  }
+  @media (min-width:1240px) and (min-height:560px){
+    #app{max-width:1200px;}
+  }
   @media (max-width:360px){
     .room-title{font-size:15px;}
     .ttbtn{padding:0 6px;font-size:10.5px;}
@@ -317,6 +414,7 @@
 
   <!-- 3) 채팅방 -->
   <section id="chat" class="screen chat" hidden>
+   <div class="chat-main">
     <header class="topbar">
       <div class="room">
         <div class="room-title">우리집 톡톡</div>
@@ -348,6 +446,27 @@
         <button id="sendBtn" class="sendbtn" type="submit">전송</button>
       </form>
     </div>
+    <div id="toast" class="toast" role="status"></div>
+   </div>
+   <aside class="side" aria-label="율이 지금 위치와 주간 시간표">
+     <section class="nowcard" aria-label="지금 율이는">
+       <div class="now-top">
+         <span class="now-label">📍 지금 율이는</span>
+         <span class="now-clock" id="sideClock">--:--</span>
+       </div>
+       <div class="now-main" id="sideWhereNow">확인 중…</div>
+       <div class="now-next" id="sideWhereNext"></div>
+     </section>
+     <section class="ttcard" aria-label="율이 주간 시간표">
+       <div class="ttcard-head">
+         <div class="ttcard-title">📅 율이 주간 시간표</div>
+         <div class="ttcard-sub">평일 14:00 이후 · 학원 없는 시간은 🏠 집</div>
+       </div>
+       <div class="daytabs side-days" id="sideDays" role="tablist" aria-label="요일 선택"></div>
+       <div class="tcard-body" id="sideBody"></div>
+       <div class="tcard-foot">평일 14:00 이후 학원 일정이 없는 시간은 모두 🏠 집으로 표시했어요. 오전~14:00 방과후·방학 시간표는 추후 업데이트 예정입니다.</div>
+     </section>
+   </aside>
   </section>
 
   <!-- 4) 율이 주간 시간표 모달 -->
@@ -368,7 +487,6 @@
   </div>
 
   <div id="loading" class="loading"><div class="spinner"></div><div>불러오는 중…</div></div>
-  <div id="toast" class="toast" role="status"></div>
 </div>
 
 <script>
@@ -456,10 +574,16 @@
     return { now: '🏠 집', next: upcoming ? (hm(upcoming.s) + ' ' + blockFull(upcoming)) : nextLaterDay(day) };
   }
   function renderWhere() {
-    var st = computeWhere(seoulNow());
+    var n = seoulNow();
+    var st = computeWhere(n);
     els.whereNow.textContent = '지금 율이는: ' + st.now;
     els.whereNext.textContent = st.next ? ('· 다음 ' + st.next) : '';
     els.whereNext.style.display = st.next ? '' : 'none';
+    // 넓은 화면 사이드 카드
+    els.sideWhereNow.textContent = st.now;
+    els.sideWhereNext.textContent = st.next ? ('다음 · ' + st.next) : '';
+    els.sideWhereNext.style.display = st.next ? '' : 'none';
+    els.sideClock.textContent = '지금 ' + hm(n.min);
   }
 
   function buildDayRows(day) {
@@ -478,11 +602,11 @@
     return rows;
   }
 
-  function renderTimetable() {
+  function renderTimetableInto(daysEl, bodyEl) {
     var today = seoulNow();
     var sel = (typeof state.ttDay === 'number') ? state.ttDay : today.day;
     var order = [1, 2, 3, 4, 5, 6, 0];
-    els.ttDays.textContent = '';
+    daysEl.textContent = '';
     order.forEach(function (d) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -495,9 +619,9 @@
       sub.className = d === today.day ? 'dt-sub' : 'dt-blank';
       sub.textContent = d === today.day ? '오늘' : '·';
       b.appendChild(dn); b.appendChild(sub);
-      els.ttDays.appendChild(b);
+      daysEl.appendChild(b);
     });
-    var body = els.ttBody;
+    var body = bodyEl;
     body.textContent = '';
     if (sel === 0 || sel === 6) {
       var w = document.createElement('div'); w.className = 'tt-weekend';
@@ -526,6 +650,14 @@
       row.appendChild(tm); row.appendChild(em); row.appendChild(nm);
       if (live) { var lv = document.createElement('div'); lv.className = 'tt-live'; lv.textContent = '지금'; row.appendChild(lv); }
       body.appendChild(row);
+    });
+  }
+
+  function renderTimetable() {
+    [[els.ttDays, els.ttBody], [els.sideDays, els.sideBody]].forEach(function (pair) {
+      var prevTop = pair[1].scrollTop;
+      renderTimetableInto(pair[0], pair[1]);
+      pair[1].scrollTop = prevTop;
     });
   }
 
@@ -993,6 +1125,15 @@
     });
   }
 
+  function onDayTabClick(e) {
+    var tab = e.target.closest ? e.target.closest('.daytab') : null;
+    if (!tab) return;
+    state.ttDay = Number(tab.getAttribute('data-day'));
+    renderTimetable();
+    els.ttBody.scrollTop = 0;
+    els.sideBody.scrollTop = 0;
+  }
+
   // ---------- events ----------
   function bind() {
     els.gateBtn.addEventListener('click', submitGate);
@@ -1021,12 +1162,8 @@
     els.whereBar.addEventListener('click', function () { openTimetable(); });
     els.ttClose.addEventListener('click', closeTimetable);
     els.ttBack.addEventListener('click', closeTimetable);
-    els.ttDays.addEventListener('click', function (e) {
-      var tab = e.target.closest ? e.target.closest('.daytab') : null;
-      if (!tab) return;
-      state.ttDay = Number(tab.getAttribute('data-day'));
-      renderTimetable();
-    });
+    els.ttDays.addEventListener('click', onDayTabClick);
+    els.sideDays.addEventListener('click', onDayTabClick);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !els.ttModal.hidden) closeTimetable();
     });
@@ -1034,9 +1171,10 @@
     // 위치 바·시간표 '지금' 표시는 1분마다 자동 갱신
     setInterval(function () {
       renderWhere();
-      if (!els.ttModal.hidden) renderTimetable();
+      renderTimetable();
     }, 60000);
     renderWhere();
+    renderTimetable();
 
     els.composer.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1082,7 +1220,8 @@
   function init() {
     ['gate', 'pick', 'chat', 'list', 'banner', 'pinInput', 'rememberPin', 'gateBtn', 'gateErr', 'meBtn', 'meEmoji', 'meName',
       'refreshBtn', 'composer', 'input', 'sendBtn', 'newChip', 'toast', 'loading',
-      'ttBtn', 'whereBar', 'whereNow', 'whereNext', 'ttModal', 'ttBack', 'ttClose', 'ttDays', 'ttBody'].forEach(function (id) { els[id] = $(id); });
+      'ttBtn', 'whereBar', 'whereNow', 'whereNext', 'ttModal', 'ttBack', 'ttClose', 'ttDays', 'ttBody',
+      'sideDays', 'sideBody', 'sideWhereNow', 'sideWhereNext', 'sideClock'].forEach(function (id) { els[id] = $(id); });
     bind();
 
     var pin = savedPin();
