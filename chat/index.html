@@ -300,9 +300,11 @@
   }
   .wherebar:active{background:#F7CE58;}
   .wherebar .w-ic{flex:0 0 auto;font-size:18px;}
-  .wherebar .w-text{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;column-gap:6px;row-gap:1px;align-items:baseline;}
+  .wherebar .w-text{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;column-gap:6px;row-gap:1px;align-items:baseline;word-break:keep-all;}
   .wherebar .w-next{color:#7a5a12;font-weight:700;}
   .wherebar .w-chev{flex:0 0 auto;color:#8a661a;font-size:22px;font-weight:700;line-height:1;}
+  .wherebar .w-tag{flex:0 0 auto;font-family:var(--font-body);font-size:11.5px;font-weight:700;color:#2f5f86;background:#EAF6FF;border:1.5px solid #8FC3EC;border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.35;}
+  .wherebar .w-tag[hidden]{display:none;}
 
   .modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;}
   .modal[hidden]{display:none;}
@@ -334,6 +336,16 @@
   .daytab.today .dt-sub{color:#a07a2a;}
   .daytab.sel{background:linear-gradient(180deg,#8FDB77 0%,var(--leaf) 55%,#5CAB4E 100%);border-color:#41853a;color:#fff;text-shadow:0 2px 0 rgba(40,80,30,.35);box-shadow:0 4px 0 #3B7B34;}
   .daytab.sel .dt-sub{color:#FFF7C2;}
+  /* 기간 선택: 학기 중 / 겨울방학(1/4~2/5) */
+  .modebar{display:flex;gap:6px;padding:2px 18px 6px;}
+  .modebtn{flex:1 1 0;min-width:0;height:38px;padding:0 6px;border:2.5px solid var(--beige-d);border-radius:14px;background:#FFFDF7;color:var(--ink);font-family:var(--font-title);font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;box-shadow:0 3px 0 rgba(170,140,100,.35);}
+  .modebtn .mb-date{font-family:var(--font-body);font-size:11.5px;font-weight:700;color:#a07a2a;letter-spacing:-.2px;}
+  .modebtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(170,140,100,.35);}
+  .modebtn.sel{box-shadow:0 3px 0 #5E97C8;}
+  .modebtn[data-mode="term"].sel{background:linear-gradient(180deg,#8FDB77 0%,var(--leaf) 55%,#5CAB4E 100%);border-color:#41853a;color:#fff;text-shadow:0 2px 0 rgba(40,80,30,.35);box-shadow:0 3px 0 #3B7B34;}
+  .modebtn[data-mode="term"].sel .mb-date{color:#FFF7C2;}
+  .modebtn[data-mode="vacation"].sel{background:linear-gradient(180deg,#EAF6FF 0%,#C7E7FA 100%);border-color:#7EB6E8;color:#24496b;box-shadow:0 3px 0 #5E97C8;}
+  .modebtn[data-mode="vacation"].sel .mb-date{color:#2f5f86;}
   .sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 18px 10px;display:flex;flex-direction:column;gap:8px;}
   .tt-row{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:18px;background:#FFFDF7;border:2px solid var(--beige-d);box-shadow:0 3px 0 rgba(170,140,100,.22);}
   .tt-row .tt-time{flex:0 0 auto;width:104px;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
@@ -345,6 +357,10 @@
   .tt-row.tbd{background:#F2EBDD;border-color:#D6C7AE;}
   .tt-row.tbd .tt-name{color:#8a7a66;}
   .tt-row.tbd .tt-emoji{opacity:.75;}
+  .tt-row.care{background:#E9F6FC;border-color:#9FD3E6;}
+  .tt-row.care .tt-name{color:#2c5a72;}
+  .tt-row.move{background:#F7F0E2;border-color:#D9C8AC;}
+  .tt-row.move .tt-name{color:#7a6850;}
   .tt-row.live{border-color:#E7B84B;background:linear-gradient(180deg,#FFF6BC 0%,var(--yellow) 100%);box-shadow:0 3px 0 rgba(190,140,50,.3);}
   .tt-row .tt-live{flex:0 0 auto;font-family:var(--font-body);font-size:12px;font-weight:700;color:#fff;background:var(--leaf);border-radius:999px;padding:3px 10px;}
   .tt-weekend{padding:24px 4px;text-align:center;color:#3e6b31;}
@@ -429,7 +445,10 @@
     .ttcard-head{padding:0 5px;}
     .ttcard-title{font-family:var(--font-title);font-size:20px;letter-spacing:-.3px;color:var(--ink);}
     .ttcard-sub{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:600;}
-    .side-days{gap:5px;padding:9px 3px 9px;}
+    .side .modebar{padding:9px 3px 0;gap:5px;}
+    .side .modebtn{height:36px;font-size:13.5px;border-radius:12px;}
+    .side .modebtn .mb-date{font-size:10.5px;}
+    .side-days{gap:5px;padding:6px 3px 8px;}
     .side-days .daytab{height:44px;font-size:15px;}
     .side-days .daytab .dt-sub,.side-days .daytab .dt-blank{font-size:10px;}
     .tcard-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 3px 4px;display:flex;flex-direction:column;gap:6px;}
@@ -450,6 +469,8 @@
     .ttcard{padding:12px 10px 10px;}
     .ttcard-title{font-size:18px;}
     .ttcard-sub{font-size:12px;}
+    .side .modebtn{height:34px;font-size:12.5px;}
+    .side .modebtn .mb-date{font-size:10px;}
     .side-days .daytab{height:42px;font-size:14px;}
     .tcard-body .tt-row{padding:7px 8px;gap:5px;}
     .tcard-body .tt-row .tt-time{width:84px;font-size:12px;}
@@ -480,6 +501,24 @@
     .wherebar{margin-top:6px;padding:7px 12px;font-size:13.5px;border-radius:16px;}
     .wherebar .w-ic{font-size:14px;}
     .wherebar .w-chev{font-size:18px;}
+    .wherebar .w-tag{font-size:10.5px;padding:1px 6px;}
+    .sheet-head{padding:12px 18px 4px;}
+    .sheet-title{font-size:19px;}
+    .sheet-sub{font-size:12px;margin-top:2px;}
+    .sheet-close{width:38px;height:38px;}
+    .modebar{padding:0 18px 4px;}
+    .modebtn{height:32px;font-size:12.5px;border-radius:11px;}
+    .modebtn .mb-date{font-size:10.5px;}
+    .daytabs{padding:4px 18px 8px;}
+    .daytab{height:44px;font-size:14px;}
+    .daytab .dt-sub,.daytab .dt-blank{font-size:10px;}
+    .sheet-body{padding:2px 18px 8px;gap:6px;}
+    .tt-row{padding:7px 10px;border-radius:14px;}
+    .tt-row .tt-time{width:92px;font-size:12.5px;}
+    .tt-row .tt-emoji{font-size:20px;width:24px;}
+    .tt-row .tt-name{font-size:15px;}
+    .tt-row .tt-note{font-size:11.5px;}
+    .tt-footnote{margin:0 18px 10px;padding:8px 12px;font-size:12px;line-height:1.45;}
   }
   @media (max-width:360px){
     .room-title{font-size:19px;}
@@ -539,6 +578,7 @@
     </header>
     <button id="whereBar" class="wherebar" type="button" aria-label="율이 지금 어디인지 · 주간 시간표 열기">
       <span class="w-ic">📍</span>
+      <span class="w-tag" id="whereTag" hidden>❄️ 겨울방학</span>
       <span class="w-text"><span id="whereNow">지금 율이는: 확인 중…</span><span id="whereNext" class="w-next"></span></span>
       <span class="w-chev">›</span>
     </button>
@@ -564,7 +604,7 @@
    <aside class="side" aria-label="율이 지금 위치와 주간 시간표">
      <section class="nowcard" aria-label="지금 율이는">
        <div class="now-top">
-         <span class="now-label">📍 지금 율이는</span>
+         <span class="now-label" id="sideLabel">📍 지금 율이는</span>
          <span class="now-clock" id="sideClock">--:--</span>
        </div>
        <div class="now-main" id="sideWhereNow">확인 중…</div>
@@ -573,11 +613,15 @@
      <section class="ttcard" aria-label="율이 주간 시간표">
        <div class="ttcard-head">
          <div class="ttcard-title">📅 율이 주간 시간표</div>
-         <div class="ttcard-sub">평일 14:00 이후 · 학원 없는 시간은 🏠 집</div>
+         <div class="ttcard-sub" id="sideSub">🎒 학기 중 평일 · 14:00 이후 학원, 학원 없는 시간은 🏠 집</div>
+       </div>
+       <div class="modebar" id="sideMode" role="group" aria-label="시간표 기간 선택">
+         <button class="modebtn" type="button" data-mode="term" aria-pressed="false">🎒 학기 중</button>
+         <button class="modebtn" type="button" data-mode="vacation" aria-pressed="false">❄️ 겨울방학 <span class="mb-date">1/4~2/5</span></button>
        </div>
        <div class="daytabs side-days" id="sideDays" role="tablist" aria-label="요일 선택"></div>
        <div class="tcard-body" id="sideBody"></div>
-       <div class="tcard-foot">평일 14:00 이후 학원 일정이 없는 시간은 모두 🏠 집으로 표시했어요. 오전~14:00 방과후·방학 시간표는 추후 업데이트 예정입니다.</div>
+       <div class="tcard-foot" id="sideFoot">🎒 학기 중 평일 14:00 이후 학원 일정이에요. ❄️ 겨울방학(1/4~2/5) 기간에는 「겨울방학」 탭에서 탄천초 돌봄교실·방과후 시간표를 볼 수 있고, 그 기간에는 「지금 율이는」도 자동으로 바뀌어요.</div>
      </section>
    </aside>
   </section>
@@ -589,13 +633,17 @@
       <div class="sheet-head">
         <div>
           <div class="sheet-title">📅 율이 주간 시간표</div>
-          <div class="sheet-sub">평일 14:00 이후 · 학원 없는 시간은 🏠 집</div>
+          <div class="sheet-sub" id="ttSub">🎒 학기 중 평일 · 14:00 이후 학원, 학원 없는 시간은 🏠 집</div>
         </div>
         <button id="ttClose" class="sheet-close" type="button" aria-label="닫기">✕</button>
       </div>
+      <div class="modebar" id="ttMode" role="group" aria-label="시간표 기간 선택">
+        <button class="modebtn" type="button" data-mode="term" aria-pressed="false">🎒 학기 중</button>
+        <button class="modebtn" type="button" data-mode="vacation" aria-pressed="false">❄️ 겨울방학 <span class="mb-date">1/4~2/5</span></button>
+      </div>
       <div class="daytabs" id="ttDays" role="tablist" aria-label="요일 선택"></div>
       <div class="sheet-body" id="ttBody"></div>
-      <div class="tt-footnote">평일 14:00 이후 학원 일정이 없는 시간은 모두 🏠 집으로 표시했어요. 오전~14:00 방과후·방학 시간표는 추후 업데이트 예정입니다.</div>
+      <div class="tt-footnote" id="ttFoot">🎒 학기 중 평일 14:00 이후 학원 일정이에요. ❄️ 겨울방학(1/4~2/5) 기간에는 「겨울방학」 탭에서 탄천초 돌봄교실·방과후 시간표를 볼 수 있고, 그 기간에는 「지금 율이는」도 자동으로 바뀌어요.</div>
     </div>
   </div>
 
@@ -622,8 +670,8 @@
   };
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
-  // ---- 율이 주간 학원 시간표 (평일 14:00 이후 빈 시간은 모두 집) ----
-  // s / e 는 0시부터의 분(minute). 폴라나·태권도·축구는 17:20·16:00·18:00 끝나면 집 도착.
+  // ---- 율이 주간 학원 시간표 (학기 중 / 겨울방학) ----
+  // s / e 는 0시부터의 분(minute). 학기 중 평일 14:00 이후 빈 시간은 모두 집.
   var TIMETABLE = {
     0: [],
     1: [{ s: 850, e: 1040, name: '폴라나', emoji: '📖' }],
@@ -633,44 +681,131 @@
     5: [{ s: 850, e: 1040, name: '폴라나', emoji: '📖' }, { s: 1140, e: 1200, name: '블랙벨트 태권도', emoji: '🥋' }],
     6: []
   };
+
+  // 겨울방학 운영 기간: 2027-01-04 ~ 2027-02-05 (탄천초 돌봄교실 + 방과후 + 학원)
+  var VAC_START = '2027-01-04';
+  var VAC_END = '2027-02-05';
+  var VAC_MOVE_GAP = 30; // 30분 미만의 빈 시간은 '이동'으로 표시
+  var VAC_TIMETABLE = {
+    0: [],
+    1: [
+      { s: 510, e: 840, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 850, e: 1040, name: '폴라나', emoji: '📖' }
+    ],
+    2: [
+      { s: 510, e: 890, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 900, e: 1020, name: '블랙벨트 태권도', emoji: '🥋' },
+      { s: 1080, e: 1260, name: '필즈수학', emoji: '🧮' }
+    ],
+    3: [
+      { s: 510, e: 560, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 560, e: 630, name: '방과후 배드민턴A', emoji: '🏸', note: '2층 한울관' },
+      { s: 630, e: 840, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 850, e: 1040, name: '폴라나', emoji: '📖' }
+    ],
+    4: [
+      { s: 510, e: 890, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 900, e: 960, name: '블랙벨트 태권도', emoji: '🥋' },
+      { s: 1010, e: 1080, name: '베스트1 축구', emoji: '⚽' }
+    ],
+    5: [
+      { s: 510, e: 640, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 640, e: 710, name: '방과후 보드게임&체스B', emoji: '🎲', note: '2층 과학실' },
+      { s: 710, e: 840, name: '탄천초 돌봄교실', emoji: '🏫', kind: 'care' },
+      { s: 850, e: 1040, name: '폴라나', emoji: '📖' },
+      { s: 1140, e: 1200, name: '블랙벨트 태권도', emoji: '🥋' }
+    ],
+    6: []
+  };
+  var TT_META = {
+    term: {
+      sub: '🎒 학기 중 평일 · 14:00 이후 학원, 학원 없는 시간은 🏠 집',
+      foot: '🎒 학기 중 평일 14:00 이후 학원 일정이에요. ❄️ 겨울방학(1/4~2/5) 기간에는 「겨울방학」 탭에서 탄천초 돌봄교실·방과후 시간표를 볼 수 있고, 그 기간에는 「지금 율이는」도 자동으로 바뀌어요.'
+    },
+    vacation: {
+      sub: '❄️ 겨울방학 1/4~2/5 · 탄천초 돌봄교실 + 방과후 + 학원',
+      foot: '❄️ 2027년 1월 4일~2월 5일 겨울방학 시간표예요. 이 기간에는 「지금 율이는」 배너도 자동으로 이 시간표로 바뀌어요. 학원 없는 시간은 🏠 집, 짧은 이동 시간은 🚶 이동으로 표시했어요.'
+    }
+  };
   var SCHOOL_START = 14 * 60;
   var DAY_END = 24 * 60;
 
   function hm(min) {
     var h = Math.floor(min / 60), m = min % 60;
-    return h + ':' + (m < 10 ? '0' : '') + m;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
-  // 기기 시간대와 무관하게 한국(Asia/Seoul, UTC+9 고정) 기준 요일·시각
+  function sortByStart(list) { return list.slice().sort(function (a, b) { return a.s - b.s; }); }
+  function isVacationDate(dateStr) { return dateStr >= VAC_START && dateStr <= VAC_END; }
+  function activeModeFor(dateStr) { return isVacationDate(dateStr) ? 'vacation' : 'term'; }
+  function dayAfter(dateStr, off) {
+    var p = dateStr.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + off));
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  // 기기 시간대와 무관하게 한국(Asia/Seoul, UTC+9 고정) 기준 날짜·요일·시각
   function seoulNow() {
     var d = new Date(Date.now() + 9 * 3600 * 1000);
-    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+    return {
+      day: d.getUTCDay(),
+      min: d.getUTCHours() * 60 + d.getUTCMinutes(),
+      date: d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate())
+    };
   }
   function blockFull(b) { return b.emoji + ' ' + b.name; }
-  function nextLaterDay(day) {
+  function tableFor(dateStr) { return isVacationDate(dateStr) ? VAC_TIMETABLE : TIMETABLE; }
+  function nextLaterDay(day, dateStr) {
     for (var off = 1; off <= 7; off++) {
       var d = (day + off) % 7;
-      var list = TIMETABLE[d];
+      var list = tableFor(dayAfter(dateStr, off))[d];
       if (list && list.length) {
-        var first = list.slice().sort(function (a, b) { return a.s - b.s; })[0];
+        var first = sortByStart(list)[0];
         return WEEKDAYS[d] + '요일 ' + hm(first.s) + ' ' + blockFull(first);
       }
     }
     return '';
   }
+  function computeVacationWhere(day, m, dateStr, blocks) {
+    if (!blocks.length) return { now: '🏠 집', next: nextLaterDay(day, dateStr), vac: true };
+    var first = blocks[0];
+    if (m < first.s) return { now: '🏠 집', next: hm(first.s) + ' ' + blockFull(first), vac: true };
+    var cur = null;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].s <= m && m < blocks[i].e) { cur = blocks[i]; break; }
+    }
+    if (cur) {
+      var later = null;
+      for (var j = 0; j < blocks.length; j++) {
+        if (blocks[j].s >= cur.e && (!later || blocks[j].s < later.s)) later = blocks[j];
+      }
+      var nextStr = later ? (hm(later.s) + ' ' + blockFull(later)) : (hm(cur.e) + ' 🏠 집');
+      return { now: blockFull(cur) + ' (' + hm(cur.s) + '~' + hm(cur.e) + ')', next: nextStr, vac: true };
+    }
+    var prev = null, upcoming = null;
+    for (var k = 0; k < blocks.length; k++) {
+      if (blocks[k].e <= m) prev = blocks[k];
+      if (!upcoming && blocks[k].s > m) upcoming = blocks[k];
+    }
+    if (upcoming && prev && (upcoming.s - prev.e) <= VAC_MOVE_GAP) {
+      return { now: '🚶 이동 중', next: hm(upcoming.s) + ' ' + blockFull(upcoming), vac: true };
+    }
+    if (upcoming) return { now: '🏠 집', next: hm(upcoming.s) + ' ' + blockFull(upcoming), vac: true };
+    return { now: '🏠 집', next: nextLaterDay(day, dateStr), vac: true };
+  }
   function computeWhere(now) {
-    var day = now.day, m = now.min;
-    var blocks = (TIMETABLE[day] || []).slice().sort(function (a, b) { return a.s - b.s; });
+    var day = now.day, m = now.min, dateStr = now.date;
+    var vac = isVacationDate(dateStr);
     var weekend = (day === 0 || day === 6);
+    var blocks = sortByStart(tableFor(dateStr)[day] || []);
+    if (weekend) return { now: '🏠 집 (주말 · 자유시간)', next: nextLaterDay(day, dateStr), vac: vac };
+    if (vac) return computeVacationWhere(day, m, dateStr, blocks);
     if (m < SCHOOL_START) {
-      if (weekend) return { now: '🏠 집 (주말 · 자유시간)', next: nextLaterDay(day) };
       var first = blocks[0];
       return {
-        now: '🏫 학교·방과후 (14:00 전 · 추후 업데이트)',
-        next: first ? (hm(first.s) + ' ' + blockFull(first)) : nextLaterDay(day)
+        now: '🏫 학교·방과후 (14:00 전)',
+        next: first ? (hm(first.s) + ' ' + blockFull(first)) : nextLaterDay(day, dateStr),
+        vac: vac
       };
     }
-    if (weekend) return { now: '🏠 집 (주말 · 자유시간)', next: nextLaterDay(day) };
-
     var active = blocks.filter(function (b) { return b.s <= m && m < b.e; });
     if (active.length) {
       active.sort(function (a, b) { return a.e - b.e || a.s - b.s; });
@@ -681,10 +816,10 @@
       if (still.length) nextStr = hm(cur.e) + ' ' + blockFull(still[0]);
       else if (starting.length) nextStr = hm(cur.e) + ' ' + blockFull(starting[0]);
       else nextStr = hm(cur.e) + ' 🏠 집';
-      return { now: blockFull(cur) + ' (' + hm(cur.s) + '~' + hm(cur.e) + ')', next: nextStr };
+      return { now: blockFull(cur) + ' (' + hm(cur.s) + '~' + hm(cur.e) + ')', next: nextStr, vac: vac };
     }
     var upcoming = blocks.filter(function (b) { return b.s > m; })[0];
-    return { now: '🏠 집', next: upcoming ? (hm(upcoming.s) + ' ' + blockFull(upcoming)) : nextLaterDay(day) };
+    return { now: '🏠 집', next: upcoming ? (hm(upcoming.s) + ' ' + blockFull(upcoming)) : nextLaterDay(day, dateStr), vac: vac };
   }
   function renderWhere() {
     var n = seoulNow();
@@ -697,13 +832,15 @@
     els.sideWhereNext.textContent = st.next ? ('다음 · ' + st.next) : '';
     els.sideWhereNext.style.display = st.next ? '' : 'none';
     els.sideClock.textContent = '지금 ' + hm(n.min);
+    // 겨울방학 시간표 적용 중 표시
+    els.whereTag.hidden = !st.vac;
+    els.sideLabel.textContent = st.vac ? '❄️ 지금 율이는' : '📍 지금 율이는';
   }
 
-  function buildDayRows(day) {
-    var blocks = (TIMETABLE[day] || []).slice().sort(function (a, b) { return a.s - b.s; });
+  function buildTermRows(day) {
+    var blocks = sortByStart(TIMETABLE[day] || []);
     var rows = [];
-    if (day === 0 || day === 6) return rows;
-    rows.push({ s: 0, e: SCHOOL_START, emoji: '🏫', name: '학교·방과후', note: '오전~14:00 · 추후 업데이트 예정', kind: 'tbd' });
+    rows.push({ s: 0, e: SCHOOL_START, emoji: '🏫', name: '학교·방과후', note: '오전~14:00 · 학기 중', kind: 'tbd' });
     var cursor = SCHOOL_START;
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
@@ -714,9 +851,38 @@
     if (cursor < DAY_END) rows.push({ s: cursor, e: DAY_END, emoji: '🏠', name: '집', kind: 'home' });
     return rows;
   }
+  function buildVacationRows(day) {
+    var blocks = sortByStart(VAC_TIMETABLE[day] || []);
+    var rows = [];
+    if (!blocks.length) return rows;
+    if (blocks[0].s > 0) rows.push({ s: 0, e: blocks[0].s, emoji: '🏠', name: '집', kind: 'home' });
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (i > 0) {
+        var prev = blocks[i - 1];
+        if (b.s > prev.e) {
+          if (b.s - prev.e >= VAC_MOVE_GAP) {
+            rows.push({ s: prev.e, e: b.s, emoji: '🏠', name: '집', kind: 'home' });
+          } else {
+            rows.push({ s: prev.e, e: b.s, emoji: '🚶', name: '이동', note: hm(b.s) + ' ' + b.name, kind: 'move' });
+          }
+        }
+      }
+      rows.push({
+        s: b.s, e: b.e, emoji: b.emoji, name: b.name, kind: b.kind || 'class',
+        note: b.note || (b.name === '폴라나' ? hm(b.e) + ' 집 도착' : '')
+      });
+    }
+    var last = blocks[blocks.length - 1];
+    if (last.e < DAY_END) rows.push({ s: last.e, e: DAY_END, emoji: '🏠', name: '집', kind: 'home' });
+    return rows;
+  }
+  function buildDayRows(day, mode) {
+    if (mode === 'vacation') return buildVacationRows(day);
+    return buildTermRows(day);
+  }
 
-  function renderTimetableInto(daysEl, bodyEl) {
-    var today = seoulNow();
+  function renderTimetableInto(daysEl, bodyEl, mode, liveMode, today) {
     var sel = (typeof state.ttDay === 'number') ? state.ttDay : today.day;
     var order = [1, 2, 3, 4, 5, 6, 0];
     daysEl.textContent = '';
@@ -746,13 +912,14 @@
       body.appendChild(w);
       return;
     }
-    var rows = buildDayRows(sel);
+    var rows = buildDayRows(sel, mode);
+    var canLive = (mode === liveMode);
     rows.forEach(function (r) {
-      var live = (sel === today.day) && today.min >= r.s && today.min < r.e;
+      var live = canLive && (sel === today.day) && today.min >= r.s && today.min < r.e;
       var row = document.createElement('div');
-      row.className = 'tt-row ' + (r.kind === 'home' ? 'home' : r.kind === 'tbd' ? 'tbd' : 'class') + (live ? ' live' : '');
+      row.className = 'tt-row ' + (r.kind || 'class') + (live ? ' live' : '');
       var tm = document.createElement('div'); tm.className = 'tt-time';
-      tm.textContent = (r.kind === 'tbd') ? '~14:00' : (hm(r.s) + '~' + hm(r.e));
+      tm.textContent = (r.kind === 'tbd' || r.s === 0) ? ('~' + hm(r.e)) : (hm(r.s) + '~' + hm(r.e));
       var em = document.createElement('div'); em.className = 'tt-emoji'; em.textContent = r.emoji;
       var nm = document.createElement('div'); nm.className = 'tt-name';
       nm.textContent = r.name;
@@ -766,12 +933,37 @@
     });
   }
 
+  function renderModeButtons(container, mode) {
+    if (!container) return;
+    container.querySelectorAll('.modebtn').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('sel', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   function renderTimetable() {
+    var today = seoulNow();
+    var liveMode = activeModeFor(today.date);
+    var mode = state.ttMode || liveMode;
+    var meta = TT_META[mode];
+    els.ttSub.textContent = meta.sub; els.ttFoot.textContent = meta.foot;
+    els.sideSub.textContent = meta.sub; els.sideFoot.textContent = meta.foot;
+    renderModeButtons(els.ttMode, mode);
+    renderModeButtons(els.sideMode, mode);
     [[els.ttDays, els.ttBody], [els.sideDays, els.sideBody]].forEach(function (pair) {
       var prevTop = pair[1].scrollTop;
-      renderTimetableInto(pair[0], pair[1]);
+      renderTimetableInto(pair[0], pair[1], mode, liveMode, today);
       pair[1].scrollTop = prevTop;
     });
+  }
+  function onModeClick(e) {
+    var b = e.target.closest ? e.target.closest('.modebtn') : null;
+    if (!b) return;
+    var m = b.getAttribute('data-mode');
+    if (m !== 'term' && m !== 'vacation') return;
+    var liveMode = activeModeFor(seoulNow().date);
+    state.ttMode = (m === liveMode) ? null : m;
+    renderTimetable();
   }
 
   function openTimetable(dayIdx) {
@@ -797,7 +989,8 @@
     lastQuickAt: 0,
     firstRender: true,
     busyQuickBtn: null,
-    ttDay: null
+    ttDay: null,
+    ttMode: null
   };
 
   // ---------- helpers ----------
@@ -1277,6 +1470,8 @@
     els.ttBack.addEventListener('click', closeTimetable);
     els.ttDays.addEventListener('click', onDayTabClick);
     els.sideDays.addEventListener('click', onDayTabClick);
+    els.ttMode.addEventListener('click', onModeClick);
+    els.sideMode.addEventListener('click', onModeClick);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !els.ttModal.hidden) closeTimetable();
     });
@@ -1333,8 +1528,8 @@
   function init() {
     ['gate', 'pick', 'chat', 'list', 'banner', 'pinInput', 'rememberPin', 'gateBtn', 'gateErr', 'meBtn', 'meEmoji', 'meName',
       'refreshBtn', 'composer', 'input', 'sendBtn', 'newChip', 'toast', 'loading',
-      'ttBtn', 'whereBar', 'whereNow', 'whereNext', 'ttModal', 'ttBack', 'ttClose', 'ttDays', 'ttBody',
-      'sideDays', 'sideBody', 'sideWhereNow', 'sideWhereNext', 'sideClock'].forEach(function (id) { els[id] = $(id); });
+      'ttBtn', 'whereBar', 'whereNow', 'whereNext', 'whereTag', 'ttModal', 'ttBack', 'ttClose', 'ttDays', 'ttBody', 'ttMode', 'ttSub', 'ttFoot',
+      'sideDays', 'sideBody', 'sideWhereNow', 'sideWhereNext', 'sideClock', 'sideLabel', 'sideMode', 'sideSub', 'sideFoot'].forEach(function (id) { els[id] = $(id); });
     bind();
 
     var pin = savedPin();
